@@ -1,0 +1,30 @@
+Mohammed Faizan
+faizan.dev.java@gmail.com
+9012345678
+
+Summary:
+Java Application Engineer with 5 years of experience developing
+enterprise applications using Java, J2EE, and Oracle databases.
+
+Skills:
+Java, J2EE, Spring, Hibernate, Oracle, PL/SQL, XML, SOAP, Web Services,
+Jenkins, Maven, JUnit, Agile
+
+Education:
+B.E, Computer Science, BMS College of Engineering, Bangalore, 2015-2019
+
+Experience:
+Senior Application Engineer, Quest Global, Bangalore, 2021 - Present
+Maintained large-scale J2EE enterprise applications for aerospace clients.
+Application Engineer, Infosys, 2019 - 2021
+Developed and tested Java web modules for banking clients.
+
+Projects:
+Aerospace Parts Inventory System - J2EE + Oracle enterprise application.
+Loan Processing Module - Spring + Hibernate based banking workflow system.
+
+Certifications:
+Oracle Certified Associate, Java SE 8 Programmer
+
+Languages:
+English, Urdu, Hindi

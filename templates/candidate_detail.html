@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}{{ candidate.name }} - Candidate Details{% endblock %}
+
+{% block content %}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('results', run_id=run_id) }}">Results</a></li>
+        <li class="breadcrumb-item active">{{ candidate.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0">
+            {{ candidate.name }}
+            <span class="badge rounded-pill text-bg-secondary align-middle">Rank #{{ candidate.rank }}</span>
+        </h2>
+        <div class="text-secondary mt-1">
+            {% if candidate.email %}<i class="bi bi-envelope me-1"></i>{{ candidate.email }}{% endif %}
+            {% if candidate.phone %}<span class="ms-3"><i class="bi bi-telephone me-1"></i>{{ candidate.phone }}</span>{% endif %}
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        {% if candidate_index > 0 %}
+        <a href="{{ url_for('candidate_detail', run_id=run_id, candidate_index=candidate_index - 1) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Prev
+        </a>
+        {% endif %}
+        {% if candidate_index < total_candidates - 1 %}
+        <a href="{{ url_for('candidate_detail', run_id=run_id, candidate_index=candidate_index + 1) }}" class="btn btn-outline-secondary">
+            Next <i class="bi bi-arrow-right"></i>
+        </a>
+        {% endif %}
+        <a href="{{ url_for('results', run_id=run_id) }}" class="btn btn-outline-primary">
+            <i class="bi bi-list-ul me-1"></i>Back to Results
+        </a>
+    </div>
+</div>
+
+<!-- Score summary cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="score-card shadow-sm">
+            <div class="text-secondary small text-uppercase">Similarity</div>
+            <div class="score-value text-primary">{{ candidate.similarity_score }}%</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="score-card shadow-sm">
+            <div class="text-secondary small text-uppercase">Skill Match</div>
+            <div class="score-value text-success">{{ candidate.skill_match_percent }}%</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="score-card shadow-sm">
+            <div class="text-secondary small text-uppercase">Final Score</div>
+            <div class="score-value text-warning">{{ candidate.final_score }}</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="score-card shadow-sm">
+            <div class="text-secondary small text-uppercase">Recommendation</div>
+            {% set badge_class = {
+                'Highly Recommended': 'success',
+                'Recommended': 'primary',
+                'Consider': 'warning',
+                'Not Recommended': 'danger'
+            }.get(candidate.recommendation, 'secondary') %}
+            <div class="mt-1"><span class="badge text-bg-{{ badge_class }} rec-badge fs-6">{{ candidate.recommendation }}</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left column: AI analysis -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent">
+                <i class="bi bi-robot me-2"></i><strong>AI Recruiter Analysis</strong>
+                <span class="badge text-bg-light border float-end">{{ 'Groq LLM' if candidate.ai_analysis.source == 'groq-llm' else 'Rule-based' }}</span>
+            </div>
+            <div class="card-body">
+                <h6 class="text-success"><i class="bi bi-check-circle-fill me-1"></i>Strengths</h6>
+                <ul>
+                    {% for s in candidate.ai_analysis.strengths %}<li>{{ s }}</li>{% endfor %}
+                </ul>
+
+                <h6 class="text-danger mt-3"><i class="bi bi-x-circle-fill me-1"></i>Weaknesses</h6>
+                <ul>
+                    {% for w in candidate.ai_analysis.weaknesses %}<li>{{ w }}</li>{% endfor %}
+                </ul>
+
+                <h6 class="text-warning mt-3"><i class="bi bi-exclamation-triangle-fill me-1"></i>Missing Skills Commentary</h6>
+                <p>{{ candidate.ai_analysis.missing_skills_commentary }}</p>
+
+                <h6 class="text-primary mt-3"><i class="bi bi-lightbulb-fill me-1"></i>Overall Recommendation</h6>
+                <p>{{ candidate.ai_analysis.overall_recommendation }}</p>
+
+                <h6 class="text-info mt-3"><i class="bi bi-question-circle-fill me-1"></i>Why This Score?</h6>
+                <p class="mb-0">{{ candidate.ai_analysis.score_explanation }}</p>
+            </div>
+        </div>
+
+        <!-- Skills comparison -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-transparent"><i class="bi bi-check2-square me-2"></i><strong>Skill Comparison</strong></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-success">Matched Skills ({{ candidate.matched_skills|length }})</h6>
+                        {% for s in candidate.matched_skills %}<span class="badge text-bg-success skill-badge">{{ s }}</span>{% else %}<span class="text-secondary small">None</span>{% endfor %}
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-danger mt-3 mt-md-0">Missing Skills ({{ candidate.missing_skills|length }})</h6>
+                        {% for s in candidate.missing_skills %}<span class="badge text-bg-danger skill-badge">{{ s }}</span>{% else %}<span class="text-secondary small">None</span>{% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: resume summary -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent"><i class="bi bi-person-badge me-2"></i><strong>Candidate Skills</strong></div>
+            <div class="card-body">
+                {% for s in candidate.skills %}<span class="badge text-bg-secondary skill-badge">{{ s }}</span>{% else %}<span class="text-secondary small">No skills parsed</span>{% endfor %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent"><i class="bi bi-mortarboard me-2"></i><strong>Education</strong></div>
+            <div class="card-body">
+                {% if candidate.education %}
+                <ul class="mb-0">{% for e in candidate.education %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% else %}<span class="text-secondary small">Not detected</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent"><i class="bi bi-briefcase me-2"></i><strong>Experience</strong></div>
+            <div class="card-body">
+                {% if candidate.experience %}
+                <ul class="mb-0">{% for e in candidate.experience %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% else %}<span class="text-secondary small">Not detected (may be a fresher)</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent"><i class="bi bi-kanban me-2"></i><strong>Projects</strong></div>
+            <div class="card-body">
+                {% if candidate.projects %}
+                <ul class="mb-0">{% for p in candidate.projects %}<li>{{ p }}</li>{% endfor %}</ul>
+                {% else %}<span class="text-secondary small">Not detected</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-transparent"><i class="bi bi-patch-check me-2"></i><strong>Certifications</strong></div>
+            <div class="card-body">
+                {% if candidate.certifications %}
+                <ul class="mb-0">{% for c in candidate.certifications %}<li>{{ c }}</li>{% endfor %}</ul>
+                {% else %}<span class="text-secondary small">Not detected</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-transparent"><i class="bi bi-translate me-2"></i><strong>Languages</strong></div>
+            <div class="card-body">
+                {% for l in candidate.languages %}<span class="badge text-bg-light border skill-badge">{{ l }}</span>{% else %}<span class="text-secondary small">Not detected</span>{% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

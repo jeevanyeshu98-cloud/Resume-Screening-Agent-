@@ -1,0 +1,143 @@
+/* ==========================================================================
+   AI Resume Screening Agent - custom styles
+   ========================================================================== */
+
+:root {
+    --brand-primary: #4f46e5;
+    --brand-primary-dark: #3730a3;
+    --brand-accent: #06b6d4;
+    --app-bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+}
+
+[data-bs-theme="dark"] {
+    --app-bg: #0f1117;
+    --card-bg: #171a23;
+    --card-border: #2a2e3a;
+}
+
+body {
+    background-color: var(--app-bg);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Navbar ------------------------------------------------------------- */
+.app-navbar {
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-primary-dark));
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+.app-navbar .navbar-brand,
+.app-navbar .badge {
+    color: #ffffff !important;
+}
+
+.app-footer {
+    color: #9ca3af;
+}
+
+/* Hero ----------------------------------------------------------------- */
+.hero-section h1 {
+    letter-spacing: -0.5px;
+}
+
+/* Upload cards ----------------------------------------------------------- */
+.upload-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+}
+
+.dropzone {
+    border: 2px dashed #9ca3af;
+    border-radius: 12px;
+    padding: 2.25rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    color: #6b7280;
+}
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: var(--brand-primary);
+    background-color: rgba(79, 70, 229, 0.06);
+    color: var(--brand-primary);
+}
+.dropzone .dz-text {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.file-list .file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.25);
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+    margin: 0.15rem;
+    font-size: 0.82rem;
+}
+.file-chip .remove-file {
+    cursor: pointer;
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* Stat tiles (homepage) ------------------------------------------------- */
+.stat-tile {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.25rem 0.5rem;
+}
+
+/* Results table ---------------------------------------------------------- */
+.results-table {
+    background-color: var(--card-bg);
+}
+.score-progress {
+    height: 8px;
+    width: 100px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+.rec-badge {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+.skill-badge {
+    margin: 2px;
+    font-weight: 500;
+}
+
+/* Score cards (candidate detail) ----------------------------------------- */
+.score-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+.score-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Cards / general -------------------------------------------------------- */
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+/* Spinner overlay ---------------------------------------------------------- */
+#progressWrapper .progress {
+    border-radius: 999px;
+}
+
+/* Utility ------------------------------------------------------------------ */
+.cursor-pointer {
+    cursor: pointer;
+}

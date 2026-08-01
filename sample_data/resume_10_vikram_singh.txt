@@ -1,0 +1,35 @@
+Vikram Singh
+vikram.singh.pydev@gmail.com
+9765432109
+
+Summary:
+Python Developer with 3 years of experience building Flask APIs, data
+pipelines, and lightweight machine learning services for SaaS products.
+
+Skills:
+Python, Flask, SQL, PostgreSQL, REST API, Git, Docker, AWS,
+Machine Learning, Pandas, NumPy, Scikit-learn, Data Analysis,
+Problem Solving, Agile, Unit Testing, Pytest
+
+Education:
+BCA, Bangalore University, 2016-2019
+PG Diploma in Data Science, IIIT Bangalore, 2019-2020
+
+Experience:
+Python Developer, CloudNet Systems, Bangalore, 2021 - Present
+Built and maintained REST APIs in Flask serving 500K+ requests/day.
+Implemented a lightweight churn-prediction model using Scikit-learn,
+integrated directly into the product's Flask backend.
+Associate Software Engineer, DataForge Pvt Ltd, 2019 - 2021
+Built ETL pipelines in Python and PostgreSQL for internal analytics.
+
+Projects:
+Subscription Churn Predictor - Scikit-learn model served via Flask REST API.
+Automated ETL Pipeline - Python + PostgreSQL data pipeline with Airflow.
+
+Certifications:
+AWS Certified Developer - Associate
+Python Institute PCAP Certification
+
+Languages:
+English, Hindi, Punjabi

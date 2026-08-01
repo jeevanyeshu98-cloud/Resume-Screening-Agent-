@@ -1,0 +1,31 @@
+Karthik Reddy
+karthik.reddy.dev@yahoo.com
+9988776655
+
+Summary:
+Backend Software Engineer with 4 years of experience building scalable
+Java and Spring Boot microservices for fintech applications.
+
+Skills:
+Java, Spring Boot, Microservices, SQL, MySQL, REST API, Docker,
+Kubernetes, Git, Jenkins, CI/CD, AWS, Agile, Scrum
+
+Education:
+B.E, Information Science, RV College of Engineering, Bangalore, 2016-2020
+
+Experience:
+Senior Software Engineer, FinEdge Technologies, Bangalore, 2022 - Present
+Designed microservices handling 2M+ daily transactions using Spring Boot.
+Software Engineer, PayStream Solutions, 2020 - 2022
+Built REST APIs and CI/CD pipelines with Jenkins and Docker.
+
+Projects:
+Payment Gateway Service - Java Spring Boot microservice with Kafka integration.
+Fraud Detection Rules Engine - Rule-based transaction monitoring system.
+
+Certifications:
+Oracle Certified Professional, Java SE 11 Developer
+AWS Certified Solutions Architect - Associate
+
+Languages:
+English, Telugu, Hindi

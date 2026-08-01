@@ -1,0 +1,35 @@
+Ananya Sharma
+ananya.sharma.dev@gmail.com
++91 98765 43210
+
+Summary:
+Final-year BCA student passionate about Python development and applied
+machine learning, with hands-on experience building end-to-end ML and
+Flask-based projects.
+
+Skills:
+Python, Flask, SQL, Machine Learning, Pandas, NumPy, Scikit-learn, Git,
+REST API, Data Analysis, TensorFlow, Natural Language Processing,
+Power BI, MySQL, Problem Solving, Communication
+
+Education:
+BCA, Computer Applications, Christ University, Bangalore, 2022-2025, CGPA 8.9
+Higher Secondary (PCMC), Bangalore, 2022
+
+Experience:
+AI/ML Intern, Bright Analytics Pvt Ltd, Jan 2025 - Present
+Built and deployed a resume classification model using Scikit-learn and Flask REST API.
+Data Analyst Intern, Insight Metrics, Jun 2024 - Dec 2024
+Built Power BI dashboards for sales trend analysis across 5 regions.
+
+Projects:
+Smart Resume Screener - Flask + Sentence Transformers based resume ranking tool.
+Student Grade Predictor - Regression model using Scikit-learn and Pandas.
+Sales Dashboard - Interactive Power BI dashboard with DAX measures.
+
+Certifications:
+Google Data Analytics Professional Certificate
+Python for Data Science - IBM (Coursera)
+
+Languages:
+English, Hindi, Kannada

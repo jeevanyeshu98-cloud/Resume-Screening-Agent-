@@ -1,0 +1,28 @@
+Divya Pillai
+divya.pillai.stats@gmail.com
++91 88990 11223
+
+Summary:
+Recent graduate in Statistics with a strong interest in data analysis,
+currently building skills in Excel, SQL, and data visualization tools.
+
+Skills:
+Excel, SQL, Statistics, Data Analysis, Communication, Presentation Skills,
+MS Office, Data Visualization
+
+Education:
+B.Sc Statistics, Bangalore University, 2021-2024
+
+Experience:
+Operations Intern, GreenLeaf Retail, Bangalore, 2023 - 2024
+Maintained sales records in Excel and prepared weekly summary reports.
+
+Projects:
+College Fee Tracker - Excel-based tracking sheet with pivot tables.
+Survey Analysis - Statistical analysis of a 200-respondent campus survey.
+
+Certifications:
+Excel Skills for Business - University of Colorado Boulder (Coursera)
+
+Languages:
+English, Malayalam, Tamil

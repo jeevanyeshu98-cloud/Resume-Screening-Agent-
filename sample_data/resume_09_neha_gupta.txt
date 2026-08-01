@@ -1,0 +1,32 @@
+Neha Gupta
+neha.gupta.mle@gmail.com
++91 99887 76655
+
+Summary:
+Fresher Machine Learning Engineer with strong theoretical foundation and
+multiple applied ML projects using Python, Scikit-learn, and TensorFlow.
+
+Skills:
+Python, Machine Learning, Deep Learning, TensorFlow, Scikit-learn,
+Pandas, NumPy, SQL, Flask, Data Analysis, Statistics, Git,
+Computer Vision, OpenCV
+
+Education:
+B.Tech, Artificial Intelligence and Data Science, MSRIT, Bangalore, 2021-2025
+
+Experience:
+Machine Learning Intern, VisionEdge AI, Bangalore, Jan 2025 - Present
+Trained an OpenCV-based attendance system using facial recognition,
+achieving 96 percent recognition accuracy in classroom conditions.
+
+Projects:
+Smart Attendance System - OpenCV based facial recognition attendance app.
+Pharma Alert System - Flask based medicine reminder and drug safety app.
+Student Grade Analyzer - ML-based grade prediction using Scikit-learn.
+
+Certifications:
+TensorFlow Developer Certificate
+Machine Learning - Stanford University (Coursera)
+
+Languages:
+English, Hindi, Kannada

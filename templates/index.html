@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Upload &amp; Analyze - AI Resume Screening Agent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+
+        <div class="text-center mb-4 hero-section">
+            <h1 class="fw-bold display-6"><i class="bi bi-stars text-warning"></i> AI Resume Screening Agent</h1>
+            <p class="text-secondary fs-5">Upload a job description and multiple resumes to get an AI-ranked shortlist in seconds.</p>
+            {% if not groq_configured %}
+                <div class="alert alert-warning d-inline-block small mt-2">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                    <strong>GROQ_API_KEY</strong> not detected &mdash; AI analysis will use a rule-based fallback until it's configured in <code>.env</code>.
+                </div>
+            {% endif %}
+        </div>
+
+        <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data" id="analyzeForm">
+            <div class="row g-4">
+
+                <!-- Job Description Upload -->
+                <div class="col-md-6">
+                    <div class="card upload-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-file-earmark-text me-2"></i>1. Job Description</h5>
+                            <p class="text-secondary small">Upload exactly one JD file. Supported: PDF, DOCX, TXT.</p>
+
+                            <div class="dropzone" id="jdDropzone">
+                                <i class="bi bi-cloud-arrow-up fs-1 d-block mb-2"></i>
+                                <span class="dz-text">Drag &amp; drop the JD file here, or click to browse</span>
+                                <input class="form-control" type="file" name="jd_file" id="jd_file"
+                                       accept=".pdf,.docx,.txt" required hidden>
+                            </div>
+                            <div id="jdFileList" class="file-list mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumes Upload -->
+                <div class="col-md-6">
+                    <div class="card upload-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-people-fill me-2"></i>2. Candidate Resumes</h5>
+                            <p class="text-secondary small">Upload multiple resumes (10+ recommended). Supported: PDF, DOCX, TXT.</p>
+
+                            <div class="dropzone" id="resumeDropzone">
+                                <i class="bi bi-cloud-arrow-up fs-1 d-block mb-2"></i>
+                                <span class="dz-text">Drag &amp; drop resume files here, or click to browse</span>
+                                <input class="form-control" type="file" name="resume_files" id="resume_files"
+                                       accept=".pdf,.docx,.txt" multiple required hidden>
+                            </div>
+                            <div id="resumeFileList" class="file-list mt-2"></div>
+                            <div class="small text-secondary mt-1"><span id="resumeCount">0</span> file(s) selected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-lg btn-primary px-5 shadow" id="analyzeBtn">
+                    <i class="bi bi-cpu-fill me-2"></i>Analyze Candidates
+                </button>
+            </div>
+
+            <!-- Progress bar shown while the (synchronous) request is processing -->
+            <div id="progressWrapper" class="mt-4 d-none">
+                <div class="progress" style="height: 1.5rem;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar"
+                         style="width: 100%">
+                        Screening resumes with AI... this may take a minute
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row mt-5 g-3 text-center">
+            <div class="col-md-3 col-6">
+                <div class="stat-tile">
+                    <i class="bi bi-diagram-3 fs-2 text-primary"></i>
+                    <div class="fw-bold mt-1">Semantic Similarity</div>
+                    <div class="small text-secondary">Sentence-Transformers embeddings</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-tile">
+                    <i class="bi bi-check2-square fs-2 text-success"></i>
+                    <div class="fw-bold mt-1">Skill Matching</div>
+                    <div class="small text-secondary">Matched vs. missing skills</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-tile">
+                    <i class="bi bi-robot fs-2 text-warning"></i>
+                    <div class="fw-bold mt-1">Groq LLM Analysis</div>
+                    <div class="small text-secondary">Strengths, weaknesses &amp; recommendation</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-tile">
+                    <i class="bi bi-trophy fs-2 text-danger"></i>
+                    <div class="fw-bold mt-1">Ranked Shortlist</div>
+                    <div class="small text-secondary">Exportable to CSV / JSON</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

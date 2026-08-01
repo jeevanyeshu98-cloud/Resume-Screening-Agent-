@@ -1,0 +1,36 @@
+Arjun Mehta
+arjun.mehta.ai@protonmail.com
+9123456789
+
+Summary:
+AI Engineer specializing in generative AI and retrieval-augmented
+generation (RAG) systems, with 2.5 years of experience shipping LLM-powered
+products.
+
+Skills:
+Python, LangChain, Hugging Face, Vector Database, RAG, LLM,
+Prompt Engineering, Generative AI, Flask, FastAPI, Docker, AWS,
+SQL, Machine Learning, Natural Language Processing, Git
+
+Education:
+M.Tech, Artificial Intelligence, IIIT Bangalore, 2020-2022
+B.Tech, Electronics and Communication, NIT Surathkal, 2016-2020
+
+Experience:
+AI Engineer, NeuralWorks AI, Bangalore, 2022 - Present
+Built a RAG-based customer support chatbot using LangChain and a vector
+database, reducing average resolution time by 40 percent.
+Fine-tuned open-source LLMs for domain-specific summarization tasks.
+Research Assistant, IIIT Bangalore, 2020 - 2022
+Published research on transformer-based text classification.
+
+Projects:
+Enterprise Knowledge Assistant - RAG chatbot over internal company docs.
+Resume Screening Agent - Sentence-Transformers based candidate ranking tool.
+
+Certifications:
+DeepLearning.AI - Generative AI with Large Language Models
+NVIDIA Deep Learning Institute Certificate
+
+Languages:
+English, Hindi, Gujarati

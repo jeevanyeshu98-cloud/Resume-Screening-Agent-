@@ -1,0 +1,31 @@
+Sneha Iyer
+sneha.iyer2025@gmail.com
++91 90909 12345
+
+Summary:
+Enthusiastic fresher with a B.Tech in Computer Science, seeking a Python
+Developer role. Strong foundation in data structures, SQL, and Flask
+web development through academic and personal projects.
+
+Skills:
+Python, Flask, SQL, Git, Data Structures, Problem Solving, HTML, CSS,
+JavaScript, Pandas, MySQL, Communication, Teamwork
+
+Education:
+B.Tech, Computer Science and Engineering, PES University, Bangalore, 2021-2025
+
+Experience:
+Software Development Intern, CodeNext Labs, Bangalore, Jun 2024 - Sep 2024
+Built a Flask-based inventory management system with MySQL backend.
+
+Projects:
+Blood Bank Management System - Flask + MySQL full-stack application.
+Library Management System - Java Swing desktop application with SQL backend.
+Portfolio Website - Responsive website built with HTML, CSS, and JavaScript.
+
+Certifications:
+Python Programming Certification - HackerRank
+Web Development Bootcamp - Udemy
+
+Languages:
+English, Tamil, Hindi

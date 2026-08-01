@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Results - AI Resume Screening Agent{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-trophy-fill text-warning me-2"></i>Candidate Ranking</h2>
+        <p class="text-secondary mb-0">
+            JD: <strong>{{ jd.source_filename or "Job Description" }}</strong> &middot;
+            {{ candidates|length }} candidate(s) screened
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('download', run_id=run_id, fmt='csv') }}" class="btn btn-outline-success">
+            <i class="bi bi-filetype-csv me-1"></i>Download CSV
+        </a>
+        <a href="{{ url_for('download', run_id=run_id, fmt='json') }}" class="btn btn-outline-info">
+            <i class="bi bi-filetype-json me-1"></i>Download JSON
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-repeat me-1"></i>New Screening
+        </a>
+    </div>
+</div>
+
+<!-- JD summary -->
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="text-secondary small text-uppercase">Required Skills</div>
+                <div>
+                    {% for s in jd.required_skills[:12] %}<span class="badge text-bg-primary skill-badge">{{ s }}</span>{% else %}<span class="text-secondary small">None parsed</span>{% endfor %}
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-secondary small text-uppercase">Preferred Skills</div>
+                <div>
+                    {% for s in jd.preferred_skills[:12] %}<span class="badge text-bg-light border skill-badge">{{ s }}</span>{% else %}<span class="text-secondary small">None parsed</span>{% endfor %}
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="text-secondary small text-uppercase">Experience</div>
+                <div class="fw-semibold">{{ jd.experience_required }}</div>
+            </div>
+            <div class="col-md-2">
+                <div class="text-secondary small text-uppercase">Education</div>
+                <div class="fw-semibold">{{ jd.education_required }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search / filter controls -->
+<div class="row g-2 mb-3 align-items-center">
+    <div class="col-md-5">
+        <div class="input-group">
+            <span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span>
+            <input type="text" id="candidateSearch" class="form-control" placeholder="Search candidate by name or email...">
+        </div>
+    </div>
+    <div class="col-md-4">
+        <select id="recommendationFilter" class="form-select">
+            <option value="">All Recommendations</option>
+            <option value="Highly Recommended">Highly Recommended (90+)</option>
+            <option value="Recommended">Recommended (75-89)</option>
+            <option value="Consider">Consider (60-74)</option>
+            <option value="Not Recommended">Not Recommended (&lt;60)</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select id="minScoreFilter" class="form-select">
+            <option value="0">Min Score: Any</option>
+            <option value="90">Min Score: 90+</option>
+            <option value="75">Min Score: 75+</option>
+            <option value="60">Min Score: 60+</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle results-table mb-0" id="resultsTable">
+        <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Candidate</th>
+            <th>Similarity</th>
+            <th>Skill Match</th>
+            <th>Final Score</th>
+            <th>Recommendation</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for c in candidates %}
+        <tr class="candidate-row"
+            data-name="{{ c.name|lower }} {{ c.email|lower }}"
+            data-recommendation="{{ c.recommendation }}"
+            data-score="{{ c.final_score }}">
+            <td>
+                {% if c.rank == 1 %}<span class="badge rounded-pill text-bg-warning">#1 <i class="bi bi-trophy-fill"></i></span>
+                {% else %}<span class="badge rounded-pill text-bg-secondary">#{{ c.rank }}</span>{% endif %}
+            </td>
+            <td>
+                <div class="fw-semibold">{{ c.name }}</div>
+                <div class="small text-secondary">{{ c.email or "No email found" }}</div>
+            </td>
+            <td>
+                <div class="progress score-progress" title="{{ c.similarity_score }}%">
+                    <div class="progress-bar bg-primary" style="width: {{ c.similarity_score }}%"></div>
+                </div>
+                <span class="small">{{ c.similarity_score }}%</span>
+            </td>
+            <td>
+                <div class="progress score-progress" title="{{ c.skill_match_percent }}%">
+                    <div class="progress-bar bg-success" style="width: {{ c.skill_match_percent }}%"></div>
+                </div>
+                <span class="small">{{ c.skill_match_percent }}%</span>
+            </td>
+            <td>
+                <span class="fw-bold fs-5">{{ c.final_score }}</span><span class="text-secondary small">/100</span>
+            </td>
+            <td>
+                {% set badge_class = {
+                    'Highly Recommended': 'success',
+                    'Recommended': 'primary',
+                    'Consider': 'warning',
+                    'Not Recommended': 'danger'
+                }.get(c.recommendation, 'secondary') %}
+                <span class="badge text-bg-{{ badge_class }} rec-badge">{{ c.recommendation }}</span>
+            </td>
+            <td>
+                <a href="{{ url_for('candidate_detail', run_id=run_id, candidate_index=loop.index0) }}"
+                   class="btn btn-sm btn-outline-primary">
+                    View Details <i class="bi bi-arrow-right-short"></i>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div id="noResultsMsg" class="text-center text-secondary py-4 d-none">
+    <i class="bi bi-search fs-3 d-block mb-2"></i>No candidates match your search/filter.
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/results.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+Job Title: Python Developer / AI Engineer (Entry to Mid Level)
+Company: Rooman Tech Solutions
+Location: Bangalore, Karnataka (Hybrid)
+
+About the Role:
+We are looking for a motivated Python Developer / AI Engineer to join our
+growing engineering team. You will work on building data-driven applications,
+machine learning pipelines, and backend services that power our AI products.
+This role is ideal for someone who enjoys turning messy real-world data into
+clean, reliable software and models.
+
+Responsibilities:
+- Design, build, and maintain backend services using Python and Flask.
+- Build and evaluate machine learning models for classification and NLP tasks.
+- Write clean, well-tested, production-quality Python code.
+- Work with SQL and NoSQL databases to store and query application data.
+- Collaborate with data analysts to build dashboards and reporting pipelines.
+- Deploy and monitor models and services in cloud environments (AWS/Azure/GCP).
+- Participate in code reviews and agile ceremonies (sprint planning, standups).
+
+Required Skills:
+Python, Flask, SQL, Machine Learning, Pandas, NumPy, Scikit-learn,
+Git, REST API, Data Analysis, Problem Solving
+
+Preferred Skills:
+TensorFlow, PyTorch, Natural Language Processing, Docker, AWS,
+Power BI, Tableau, Deep Learning, Hugging Face, LangChain
+
+Experience: 0-3 years (freshers with strong projects are encouraged to apply)
+
+Education: Bachelor's degree in Computer Science, Information Technology,
+BCA, MCA, or a related field.
+
+What We Offer:
+- Competitive salary and performance bonuses
+- Mentorship from senior AI engineers
+- Flexible hybrid work model
+- Opportunity to work on cutting-edge AI agent products
+
+How to Apply:
+Submit your resume along with a brief cover letter describing a project
+you're proud of and why it matters to you.

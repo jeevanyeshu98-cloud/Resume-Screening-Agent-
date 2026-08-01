@@ -1,0 +1,35 @@
+# Environment
+.env
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Uploaded / generated files
+uploads/jd/*
+uploads/resumes/*
+!uploads/jd/.gitkeep
+!uploads/resumes/.gitkeep
+output/*.csv
+output/*.json
+!output/.gitkeep
+
+# Sentence-Transformers model cache
+models/cache/
+*.bin
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log

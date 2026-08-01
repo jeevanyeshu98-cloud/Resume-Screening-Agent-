@@ -1,0 +1,32 @@
+Priya Nair
+priya.nair.analytics@gmail.com
++91 91234 56780
+
+Summary:
+Data Analyst with 2 years of experience in dashboarding, SQL reporting,
+and stakeholder-facing analytics for e-commerce businesses.
+
+Skills:
+SQL, Excel, Power BI, Tableau, Python, Pandas, Data Analysis,
+Data Visualization, Statistics, Communication, MySQL, PostgreSQL
+
+Education:
+B.Sc Statistics, Mount Carmel College, Bangalore, 2019-2022
+
+Experience:
+Data Analyst, RetailWorks India, Bangalore, 2022 - Present
+Built weekly Tableau dashboards tracking revenue, churn, and inventory KPIs.
+Automated monthly reporting using Python and SQL, saving 10 hours per week.
+Business Intelligence Intern, MetroMart, 2021 - 2022
+Assisted in building Power BI reports for regional store performance.
+
+Projects:
+Superstore Sales Dashboard - End-to-end Power BI dashboard with DAX KPIs.
+Customer Segmentation - K-Means clustering on retail transaction data.
+
+Certifications:
+Microsoft Certified: Power BI Data Analyst Associate
+SQL for Data Science - University of California, Davis
+
+Languages:
+English, Malayalam, Hindi
